@@ -50,6 +50,35 @@ def show_array(array):
     else:
         print("Ваш массив:")
         print(array)
+
+def show_functions_menu():
+    """Выводит меню доступных функций."""
+
+    print("ФУНКЦИИ")
+    print("1. Произведение элементов ниже главной диагонали")
+    print("2. Номера строк, содержащих число 10")
+    print("3. Поменять местами первую и последнюю строки")
+    print("4. Строка с наибольшей суммой элементов")
+    print("5. Минимум среди максимальных элементов строк")
+    print("6. Назад")
+
+def product_below_diagonal(array):
+    """Вычисляет произведение элементов ниже главной диагонали."""
+
+    product = 1
+    found = False
+
+    for i in range(array.shape[0]):
+        for j in range(array.shape[1]):
+            if i > j:
+                product *= array[i, j]
+                found = True
+
+    if found:
+        print("Произведение элементов ниже главной диагонали:", product)
+    else:
+        print("Ниже главной диагонали нет элементов.")
+
 def main():
     """Главная функция программы."""
 
@@ -94,7 +123,33 @@ def main():
             show_array(array)
 
         elif choice == "4":
-            print("Вы выбрали выполнение функций")
+            if array is not None:
+                while True:
+                    show_functions_menu()
+                    function_choice = input("Выберите функцию: ")
+
+                    if function_choice == "1":
+                        product_below_diagonal(array)
+
+                    elif function_choice == "2":
+                        print("Эта функция пока не реализована.")
+
+                    elif function_choice == "3":
+                        print("Эта функция пока не реализована.")
+
+                    elif function_choice == "4":
+                        print("Эта функция пока не реализована.")
+
+                    elif function_choice == "5":
+                        print("Эта функция пока не реализована.")
+
+                    elif function_choice == "6":
+                        break
+
+                    else:
+                        print("Ошибка! Выберите пункт от 1 до 6.")
+            else:
+                print("Сначала создайте массив!")
 
         elif choice == "5":
             print("Программа завершена.")
