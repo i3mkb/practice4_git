@@ -103,6 +103,16 @@ def swap_first_last_rows(array):
         print("Первая и последняя строки поменялись местами.")
         print(array)
 
+def row_with_max_sum(array):
+    """Находит строку с наибольшей суммой элементов."""
+
+    row_sums = np.sum(array, axis=1)
+
+    index = np.argmax(row_sums)
+
+    print("Номер строки:", index + 1)
+    print("Сумма элементов:", row_sums[index])
+
 def main():
     """Главная функция программы."""
 
@@ -162,7 +172,7 @@ def main():
                         swap_first_last_rows(array)
 
                     elif function_choice == "4":
-                        print("Эта функция пока не реализована.")
+                        row_with_max_sum(array)
 
                     elif function_choice == "5":
                         print("Эта функция пока не реализована.")
