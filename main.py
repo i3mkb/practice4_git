@@ -92,6 +92,17 @@ def rows_with_ten(array):
     if not found:
         print("Число 10 не найдено.")
 
+def swap_first_last_rows(array):
+    """Меняет местами первую и последнюю строки массива."""
+
+    if array.shape[0] < 2:
+        print("В массиве должна быть минимум две строки.")
+    else:
+        array[[0, -1]] = array[[-1, 0]]
+
+        print("Первая и последняя строки поменялись местами.")
+        print(array)
+
 def main():
     """Главная функция программы."""
 
@@ -148,7 +159,7 @@ def main():
                         rows_with_ten(array)
 
                     elif function_choice == "3":
-                        print("Эта функция пока не реализована.")
+                        swap_first_last_rows(array)
 
                     elif function_choice == "4":
                         print("Эта функция пока не реализована.")
