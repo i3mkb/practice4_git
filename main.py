@@ -11,12 +11,43 @@ def show_menu():
     print("4. Выполнение функций")
     print("5. Выход")
 
+def create_array(rows, cols):
+    """Создаёт двумерный массив вручную или автоматически."""
+
+    print("СОЗДАНИЕ МАССИВА")
+    print("1. Заполнить массив вручную")
+    print("2. Заполнить массив автоматически")
+    print("3. Назад")
+
+    choice = input("Выберите способ создания: ")
+
+    if choice == "1":
+        array = np.zeros((rows, cols), dtype=int)
+
+        for i in range(rows):
+            for j in range(cols):
+                array[i, j] = int(input(f"Введите элемент [{i}][{j}]: "))
+
+        return array
+
+    elif choice == "2":
+        array = np.random.randint(0, 101, size=(rows, cols))
+        print("Массив успешно создан!")
+        return array
+
+    elif choice == "3":
+        return None
+
+    else:
+        print("Ошибка! Такого пункта нет.")
+        return None
 
 def main():
     """Главная функция программы."""
 
     rows = 0
     cols = 0
+    array = None
 
     while True:
         show_menu()
@@ -43,7 +74,13 @@ def main():
                 cols = 0
 
         elif choice == "2":
-            print("Вы выбрали создание массива")
+            if rows > 0 and cols > 0:
+                new_array = create_array(rows, cols)
+
+                if new_array is not None:
+                    array = new_array
+            else:
+                print("Сначала задайте размеры массива!")
 
         elif choice == "3":
             print("Вы выбрали просмотр массива")
