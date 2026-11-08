@@ -4,7 +4,7 @@ import numpy as np
 def show_menu():
     """Выводит главное меню программы."""
 
-    print("ГЛАВНОЕ МЕНЮ. (Выберите цифру)")
+    print("-----ГЛАВНОЕ МЕНЮ-----")
     print("1. Ввод размера массива")
     print("2. Создание массива")
     print("3. Просмотр массива")
@@ -54,7 +54,7 @@ def show_array(array):
 def show_functions_menu():
     """Выводит меню доступных функций."""
 
-    print("ФУНКЦИИ")
+    print("-----ФУНКЦИИ-----")
     print("1. Произведение элементов ниже главной диагонали")
     print("2. Номера строк, содержащих число 10")
     print("3. Поменять местами первую и последнюю строки")
@@ -78,6 +78,19 @@ def product_below_diagonal(array):
         print("Произведение элементов ниже главной диагонали:", product)
     else:
         print("Ниже главной диагонали нет элементов.")
+
+def rows_with_ten(array):
+    """Выводит номера строк, содержащих число 10."""
+
+    found = False
+
+    for i in range(array.shape[0]):
+        if 10 in array[i]:
+            print(f"Строка {i + 1}")
+            found = True
+
+    if not found:
+        print("Число 10 не найдено.")
 
 def main():
     """Главная функция программы."""
@@ -132,7 +145,7 @@ def main():
                         product_below_diagonal(array)
 
                     elif function_choice == "2":
-                        print("Эта функция пока не реализована.")
+                        rows_with_ten(array)
 
                     elif function_choice == "3":
                         print("Эта функция пока не реализована.")
