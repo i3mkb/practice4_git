@@ -113,6 +113,21 @@ def row_with_max_sum(array):
     print("Номер строки:", index + 1)
     print("Сумма элементов:", row_sums[index])
 
+def min_of_row_maxima(array):
+    """Находит минимум среди максимальных элементов строк."""
+
+    row_maxima = np.max(array, axis=1)
+
+    row_index = np.argmin(row_maxima)
+
+    value = row_maxima[row_index]
+
+    col_index = np.argmax(array[row_index])
+
+    print("Минимум среди максимальных элементов:", value)
+    print("Номер строки:", row_index + 1)
+    print("Номер столбца:", col_index + 1)
+
 def main():
     """Главная функция программы."""
 
@@ -175,7 +190,7 @@ def main():
                         row_with_max_sum(array)
 
                     elif function_choice == "5":
-                        print("Эта функция пока не реализована.")
+                        min_of_row_maxima(array)
 
                     elif function_choice == "6":
                         break
