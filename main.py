@@ -32,16 +32,24 @@ def create_array(rows, cols):
 
     elif choice == "2":
         array = np.random.randint(0, 101, size=(rows, cols))
-        print("Массив успешно создан!")
+        print("Массив успешно создан")
         return array
 
     elif choice == "3":
         return None
 
     else:
-        print("Ошибка! Такого пункта нет.")
+        print("Ошибка. Такого пункта нет.")
         return None
 
+def show_array(array):
+    """Выводит двумерный массив на экран."""
+
+    if array is None:
+        print("Сначала создайте массив")
+    else:
+        print("Ваш массив:")
+        print(array)
 def main():
     """Главная функция программы."""
 
@@ -60,16 +68,16 @@ def main():
                 cols = int(input("Введите количество столбцов: "))
 
                 if rows > 0 and cols > 0:
-                    print("Размер массива успешно сохранён!")
+                    print("Размер массива успешно сохранён")
                     print(f"Количество строк: {rows}")
                     print(f"Количество столбцов: {cols}")
                 else:
-                    print("Ошибка! Размеры должны быть положительными.")
+                    print("Ошибка. Размеры должны быть положительными.")
                     rows = 0
                     cols = 0
 
             except ValueError:
-                print("Ошибка! Введите целые числа.")
+                print("Ошибка. Введите целые числа.")
                 rows = 0
                 cols = 0
 
@@ -80,10 +88,10 @@ def main():
                 if new_array is not None:
                     array = new_array
             else:
-                print("Сначала задайте размеры массива!")
+                print("Сначала задайте размеры массива")
 
         elif choice == "3":
-            print("Вы выбрали просмотр массива")
+            show_array(array)
 
         elif choice == "4":
             print("Вы выбрали выполнение функций")
@@ -93,7 +101,7 @@ def main():
             break
 
         else:
-            print("Ошибка! Выберите пункт от 1 до 5.")
+            print("Ошибка. Выберите пункт от 1 до 5.")
 
 if __name__ == "__main__":
     main()
