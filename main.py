@@ -1,3 +1,4 @@
+"Работа с двумерными массивами с использованием библиотеки NumPy"
 import numpy as np
 
 
@@ -10,6 +11,7 @@ def show_menu():
     print("3. Просмотр массива")
     print("4. Выполнение функций")
     print("5. Выход")
+
 
 def create_array(rows, cols):
     """Создаёт двумерный массив вручную или автоматически."""
@@ -28,7 +30,8 @@ def create_array(rows, cols):
             for j in range(cols):
                 while True:
                     try:
-                        array[i, j] = int(input(f"Введите элемент [{i}][{j}]: "))
+                        array[i, j] = int(
+                            input(f"Введите элемент [{i}][{j}]: "))
                         break
                     except ValueError:
                         print("Ошибка. Введите целое число")
@@ -46,6 +49,7 @@ def create_array(rows, cols):
         print("Ошибка. Такого пункта нет.")
         return None
 
+
 def show_array(array):
     """Выводит двумерный массив на экран."""
 
@@ -54,6 +58,7 @@ def show_array(array):
     else:
         print("Ваш массив:")
         print(array)
+
 
 def show_functions_menu():
     """Выводит меню доступных функций."""
@@ -65,6 +70,7 @@ def show_functions_menu():
     print("4. Строка с наибольшей суммой элементов")
     print("5. Минимум среди максимальных элементов строк")
     print("6. Назад")
+
 
 def product_below_diagonal(array):
     """Вычисляет произведение элементов ниже главной диагонали."""
@@ -83,6 +89,7 @@ def product_below_diagonal(array):
     else:
         print("Ниже главной диагонали нет элементов.")
 
+
 def rows_with_ten(array):
     """Выводит номера строк, содержащих число 10."""
 
@@ -96,6 +103,7 @@ def rows_with_ten(array):
     if not found:
         print("Число 10 не найдено.")
 
+
 def swap_first_last_rows(array):
     """Меняет местами первую и последнюю строки массива."""
 
@@ -107,6 +115,7 @@ def swap_first_last_rows(array):
         print("Первая и последняя строки поменялись местами.")
         print(array)
 
+
 def row_with_max_sum(array):
     """Находит строку с наибольшей суммой элементов."""
 
@@ -116,6 +125,7 @@ def row_with_max_sum(array):
 
     print("Номер строки:", index + 1)
     print("Сумма элементов:", row_sums[index])
+
 
 def min_of_row_maxima(array):
     """Находит минимум среди максимальных элементов строк."""
@@ -131,6 +141,7 @@ def min_of_row_maxima(array):
     print("Минимум среди максимальных элементов:", value)
     print("Номер строки:", row_index + 1)
     print("Номер столбца:", col_index + 1)
+
 
 def main():
     """Главная функция программы."""
@@ -210,6 +221,7 @@ def main():
 
         else:
             print("Ошибка. Выберите пункт от 1 до 5.")
+
 
 if __name__ == "__main__":
     main()
