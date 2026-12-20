@@ -73,21 +73,16 @@ def show_functions_menu():
 
 
 def product_below_diagonal(array):
-    """Вычисляет произведение элементов ниже главной диагонали."""
+    """Находит произведение элементов ниже главной диагонали."""
+    indices = np.tril_indices_from(array, k=-1)
+    elements = array[indices]
 
-    product = 1
-    found = False
-
-    for i in range(array.shape[0]):
-        for j in range(array.shape[1]):
-            if i > j:
-                product *= array[i, j]
-                found = True
-
-    if found:
-        print("Произведение элементов ниже главной диагонали:", product)
-    else:
+    if elements.size == 0:
         print("Ниже главной диагонали нет элементов.")
+        return
+
+    product = np.prod(elements)
+    print("Произведение элементов ниже главной диагонали:", product)
 
 
 def rows_with_ten(array):
@@ -177,7 +172,7 @@ def main():
         "4": row_with_max_sum,
         "5": min_of_row_maxima,
     }
-    
+
     while True:
         show_menu()
 
