@@ -143,6 +143,26 @@ def min_of_row_maxima(array):
     print("Номер столбца:", col_index + 1)
 
 
+def input_size():
+    """Запрашивает и проверяет размеры массива."""
+    try:
+        rows = int(input("Введите количество строк: "))
+        cols = int(input("Введите количество столбцов: "))
+
+        if rows > 0 and cols > 0:
+            print("Размер массива успешно сохранён")
+            print(f"Количество строк: {rows}")
+            print(f"Количество столбцов: {cols}")
+            return rows, cols
+
+        print("Ошибка. Размеры должны быть положительными.")
+
+    except ValueError:
+        print("Ошибка. Введите целые числа.")
+
+    return 0, 0
+
+
 def main():
     """Главная функция программы."""
 
@@ -156,23 +176,7 @@ def main():
         choice = input("Выберите пункт меню: ")
 
         if choice == "1":
-            try:
-                rows = int(input("Введите количество строк: "))
-                cols = int(input("Введите количество столбцов: "))
-
-                if rows > 0 and cols > 0:
-                    print("Размер массива успешно сохранён")
-                    print(f"Количество строк: {rows}")
-                    print(f"Количество столбцов: {cols}")
-                else:
-                    print("Ошибка. Размеры должны быть положительными.")
-                    rows = 0
-                    cols = 0
-
-            except ValueError:
-                print("Ошибка. Введите целые числа.")
-                rows = 0
-                cols = 0
+            rows, cols = input_size()
 
         elif choice == "2":
             if rows > 0 and cols > 0:
