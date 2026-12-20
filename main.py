@@ -170,6 +170,14 @@ def main():
     cols = 0
     array = None
 
+    functions = {
+        "1": product_below_diagonal,
+        "2": rows_with_ten,
+        "3": swap_first_last_rows,
+        "4": row_with_max_sum,
+        "5": min_of_row_maxima,
+    }
+    
     while True:
         show_menu()
 
@@ -195,27 +203,12 @@ def main():
                 while True:
                     show_functions_menu()
                     function_choice = input("Выберите функцию: ")
-
-                    if function_choice == "1":
-                        product_below_diagonal(array)
-
-                    elif function_choice == "2":
-                        rows_with_ten(array)
-
-                    elif function_choice == "3":
-                        swap_first_last_rows(array)
-
-                    elif function_choice == "4":
-                        row_with_max_sum(array)
-
-                    elif function_choice == "5":
-                        min_of_row_maxima(array)
-
-                    elif function_choice == "6":
+                    if function_choice == "6":
                         break
-
+                    if function_choice in functions:
+                        functions[function_choice](array)
                     else:
-                        print("Ошибка! Выберите пункт от 1 до 6.")
+                        print("Ошибка! Выберите число от 1 до 6.")
             else:
                 print("Сначала создайте массив!")
 
