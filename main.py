@@ -26,8 +26,12 @@ def create_array(rows, cols):
 
         for i in range(rows):
             for j in range(cols):
-                array[i, j] = int(input(f"Введите элемент [{i}][{j}]: "))
-
+                while True:
+                    try:
+                        array[i, j] = int(input(f"Введите элемент [{i}][{j}]: "))
+                        break
+                    except ValueError:
+                        print("Ошибка. Введите целое число")
         return array
 
     elif choice == "2":
