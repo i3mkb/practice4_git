@@ -69,7 +69,14 @@ def show_functions_menu():
     print("3. Поменять местами первую и последнюю строки")
     print("4. Строка с наибольшей суммой элементов")
     print("5. Минимум среди максимальных элементов строк")
-    print("6. Назад")
+    print("6. Транспонирование матрицы")
+    print("7. Назад")
+
+
+def transpose_array(array):
+    """Выводит транспонированную матрицу."""
+    print("Транспонированная матрица:")
+    print(array.T)
 
 
 def product_below_diagonal(array):
@@ -171,6 +178,7 @@ def main():
         "3": swap_first_last_rows,
         "4": row_with_max_sum,
         "5": min_of_row_maxima,
+        "6": transpose_array
     }
 
     while True:
@@ -198,12 +206,12 @@ def main():
                 while True:
                     show_functions_menu()
                     function_choice = input("Выберите функцию: ")
-                    if function_choice == "6":
+                    if function_choice == "7":
                         break
                     if function_choice in functions:
                         functions[function_choice](array)
                     else:
-                        print("Ошибка! Выберите число от 1 до 6.")
+                        print("Ошибка! Выберите число от 1 до 7.")
             else:
                 print("Сначала создайте массив!")
 
